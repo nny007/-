@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>每日签生成器 | Daily Quote</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@300;400;500;700&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Reenie+Beanie&family=Zhi+Mang+Xing&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-mesh"></div>
+
+    <main class="app-container">
+        <!-- Dashboard Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="icon">📅</span>
+                <h1>每日签 <small>Daily Quote</small></h1>
+            </div>
+            <div class="actions">
+                <button id="downloadBtn" class="btn primary">
+                    <span class="icon">⬇️</span> 下载图片
+                </button>
+            </div>
+        </header>
+
+        <div class="split-view">
+            <!-- Left Panel: Controls -->
+            <section class="controls-panel glass-card">
+                <div class="control-group">
+                    <label for="quoteInput">今日金句</label>
+                    <div class="input-wrapper">
+                        <textarea id="quoteInput" placeholder="输入你想说的话...或者点击麦克风说话"></textarea>
+                        <button id="voiceBtn" class="voice-trigger" title="语音输入">
+                            🎤
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>落款签名</label>
+                    <input type="text" id="signatureInput" placeholder="例如：Antigravity" value="Antigravity">
+                </div>
+
+                <div class="control-group">
+                    <label>选择字体风格</label>
+                    <div class="font-grid" id="fontSelector">
+                        <!-- Fonts will be injected here or hardcoded -->
+                        <button class="font-option active" data-font="Noto Sans SC"
+                            style="font-family: 'Noto Sans SC';">现代极简</button>
+                        <button class="font-option" data-font="Zhi Mang Xing"
+                            style="font-family: 'Zhi Mang Xing';">行书书法</button>
+                        <button class="font-option" data-font="Ma Shan Zheng"
+                            style="font-family: 'Ma Shan Zheng';">毛笔古风</button>
+                        <button class="font-option" data-font="Reenie Beanie"
+                            style="font-family: 'Reenie Beanie';">英文手写</button>
+                        <button class="font-option" data-font="Permanent Marker"
+                            style="font-family: 'Permanent Marker';">英文涂鸦</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>日期设置</label>
+                    <input type="date" id="dateInput">
+                </div>
+            </section>
+
+            <!-- Right Panel: Preview -->
+            <section class="preview-panel">
+                <div class="canvas-container shadow-elevation">
+                    <!-- Updated to 3:4 Aspect Ratio (900x1200) -->
+                    <canvas id="quoteCanvas" width="900" height="1200"></canvas>
+                </div>
+                <p class="preview-hint">预览效果 • 900x1200px (3:4)</p>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
